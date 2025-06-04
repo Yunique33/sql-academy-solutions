@@ -1318,3 +1318,63 @@ WHERE email_verified_at IS NOT NULL;
 ```
 
 </details>
+
+93. What is the average age of customers who bought a Smartwatch (use product.name) in 2024? [(сайт)](https://sql-academy.org/ru/trainer/tasks/93)
+
+<details>
+  <summary>Решение</summary>
+
+```mysql
+SELECT AVG(sub.age) AS average_age
+FROM (
+		SELECT DISTINCT c.customer_key,
+			c.age
+		FROM Customer AS c
+			JOIN Purchase AS pu ON pu.customer_key = c.customer_key
+			JOIN Product AS p ON p.product_key = pu.product_key
+		WHERE YEAR(pu.date) = 2024
+			AND p.name = 'Smartwatch'
+	) AS sub;
+```
+
+</details>
+
+94. Output the names of customers who each purchased a Laptop and Monitor (use product.name) in March 2024? [(сайт)](https://sql-academy.org/ru/trainer/tasks/94)
+
+<details>
+  <summary>Решение</summary>
+
+```mysql
+SELECT c.name
+FROM Customer AS c
+	JOIN Purchase AS pu ON pu.customer_key = c.customer_key
+	JOIN Product AS p ON p.product_key = pu.product_key
+WHERE YEAR(pu.date) = 2024
+	AND MONTH(pu.date) = 3
+	AND p.name IN ('Laptop', 'Monitor')
+GROUP BY c.customer_key,
+	c.name
+HAVING COUNT(DISTINCT p.name) = 2;
+```
+
+</details>
+
+97. Calculate the number of working warehouses as of the current date for each city. Output only those cities that have more than 80 warehouses. Output data - city, number of warehouses. [(сайт)](https://sql-academy.org/ru/trainer/tasks/97)
+
+<details>
+  <summary>Решение</summary>
+
+```mysql
+SELECT city,
+	COUNT(*) AS warehouse_count
+FROM Warehouses
+WHERE (
+		date_close IS NULL
+		OR date_close > CURRENT_DATE()
+	)
+GROUP BY city
+HAVING warehouse_count > 80
+ORDER BY warehouse_count DESC;
+```
+
+</details>
