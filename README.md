@@ -539,10 +539,8 @@ WHERE name LIKE '10 %';
 
 ```mysql
 SELECT COUNT(DISTINCT classroom) AS count
-FROM Student_in_class sc
-         JOIN Class cl ON sc.class = cl.id
-         JOIN Schedule sh ON sh.class = cl.id
-WHERE DATE_FORMAT(date, '%e.%m.%Y') = '2.09.2019';
+FROM Schedule
+WHERE date = '2019-09-02';
 ```
 
 </details>
